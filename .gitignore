@@ -1,0 +1,42 @@
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Raw data and local exports
+/data/
+*.csv
+*.parquet
+*.tsv
+*.xlsx
+*.pkl
+*.duckdb
+
+# Database files and backups
+/backups/
+*.bak
+*.dump
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Local exports
+/exports/
+/reports/exports/
+/dashboard/exports/
