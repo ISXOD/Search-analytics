@@ -1,0 +1,1 @@
+SELECT count() AS n_rows, countIf(product_sku_hash='') AS product_sku_hash__missing, countIf(product_sku_hash!='' AND NOT match(product_sku_hash, '^[0-9a-fA-F]{64}$')) AS product_sku_hash__invalid FROM analytics.raw_products

@@ -1,0 +1,648 @@
+[
+  {
+    "id": "00_environment",
+    "rule": "Ожидается analytics / analyst; часовой пояс сервера не определяет зону магазина.",
+    "severity": "high",
+    "checks": {
+      "db": [
+        "eq",
+        "analytics"
+      ],
+      "usr": [
+        "eq",
+        "analyst"
+      ]
+    },
+    "decision": "Оставить UTC для аналитического представления; при неверном подключении остановиться.",
+    "phase": "basic"
+  },
+  {
+    "id": "11_array_smoke",
+    "rule": "Синтетическая проверка SQL-парсера списков, expected=actual для всех случаев.",
+    "severity": "high",
+    "checks": {
+      "actual": [
+        "eq_col",
+        "expected"
+      ]
+    },
+    "decision": "При несовпадении не доверять SQL-проверкам списков.",
+    "phase": "basic"
+  },
+  {
+    "id": "22_timestamp_smoke",
+    "rule": "Синтетическая проверка строгого преобразования timestamp и guard.",
+    "severity": "high",
+    "checks": {
+      "actual": [
+        "eq_col",
+        "expected"
+      ]
+    },
+    "decision": "При несовпадении не использовать временные результаты.",
+    "phase": "basic"
+  },
+  {
+    "id": "01_keys_browsing",
+    "rule": "Контроль этапа 03: 36079307 записей; одна версия, уникальные номера 1..N; SHA-256 HEX64.",
+    "severity": "high",
+    "checks": {
+      "n_rows": [
+        "eq",
+        36079307
+      ],
+      "unique_rows": [
+        "eq",
+        36079307
+      ],
+      "versions": [
+        "eq",
+        1
+      ],
+      "min_row": [
+        "eq",
+        1
+      ],
+      "max_row": [
+        "eq",
+        36079307
+      ],
+      "bad_version_format": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "При нарушении остановить аналитическое использование и сверить импорт.",
+    "phase": "basic"
+  },
+  {
+    "id": "01_keys_products",
+    "rule": "Контроль этапа 03: 66386 записей; одна версия, уникальные номера 1..N; SHA-256 HEX64.",
+    "severity": "high",
+    "checks": {
+      "n_rows": [
+        "eq",
+        66386
+      ],
+      "unique_rows": [
+        "eq",
+        66386
+      ],
+      "versions": [
+        "eq",
+        1
+      ],
+      "min_row": [
+        "eq",
+        1
+      ],
+      "max_row": [
+        "eq",
+        66386
+      ],
+      "bad_version_format": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "При нарушении остановить аналитическое использование и сверить импорт.",
+    "phase": "basic"
+  },
+  {
+    "id": "01_keys_search",
+    "rule": "Контроль этапа 03: 819516 записей; одна версия, уникальные номера 1..N; SHA-256 HEX64.",
+    "severity": "high",
+    "checks": {
+      "n_rows": [
+        "eq",
+        819516
+      ],
+      "unique_rows": [
+        "eq",
+        819516
+      ],
+      "versions": [
+        "eq",
+        1
+      ],
+      "min_row": [
+        "eq",
+        1
+      ],
+      "max_row": [
+        "eq",
+        819516
+      ],
+      "bad_version_format": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "При нарушении остановить аналитическое использование и сверить импорт.",
+    "phase": "basic"
+  },
+  {
+    "id": "02_missing_browsing",
+    "rule": "SQL NULL в String невозможен; пустое поле, whitespace и текстовые маркеры различаются. Не все поля обязательны.",
+    "severity": "medium",
+    "checks": {
+      "session_id_hash__sql_null": [
+        "eq",
+        0
+      ],
+      "event_type__sql_null": [
+        "eq",
+        0
+      ],
+      "product_action__sql_null": [
+        "eq",
+        0
+      ],
+      "product_sku_hash__sql_null": [
+        "eq",
+        0
+      ],
+      "server_timestamp_epoch_ms__sql_null": [
+        "eq",
+        0
+      ],
+      "hashed_url__sql_null": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить исходные значения; оценить пропуски по семантике поля.",
+    "phase": "basic"
+  },
+  {
+    "id": "02_missing_products",
+    "rule": "SQL NULL в String невозможен; пустое поле, whitespace и текстовые маркеры различаются. Не все поля обязательны.",
+    "severity": "medium",
+    "checks": {
+      "product_sku_hash__sql_null": [
+        "eq",
+        0
+      ],
+      "description_vector__sql_null": [
+        "eq",
+        0
+      ],
+      "category_hash__sql_null": [
+        "eq",
+        0
+      ],
+      "image_vector__sql_null": [
+        "eq",
+        0
+      ],
+      "price_bucket__sql_null": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить исходные значения; оценить пропуски по семантике поля.",
+    "phase": "basic"
+  },
+  {
+    "id": "02_missing_search",
+    "rule": "SQL NULL в String невозможен; пустое поле, whitespace и текстовые маркеры различаются. Не все поля обязательны.",
+    "severity": "medium",
+    "checks": {
+      "session_id_hash__sql_null": [
+        "eq",
+        0
+      ],
+      "query_vector__sql_null": [
+        "eq",
+        0
+      ],
+      "clicked_skus_hash__sql_null": [
+        "eq",
+        0
+      ],
+      "product_skus_hash__sql_null": [
+        "eq",
+        0
+      ],
+      "server_timestamp_epoch_ms__sql_null": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить исходные значения; оценить пропуски по семантике поля.",
+    "phase": "basic"
+  },
+  {
+    "id": "03_identifiers_browsing",
+    "rule": "Обязательные ключи не пусты; непустые session/SKU/URL соответствуют формату HEX64 (проектное правило).",
+    "severity": "high",
+    "checks": {
+      "session_id_hash__invalid": [
+        "eq",
+        0
+      ],
+      "session_id_hash__missing": [
+        "eq",
+        0
+      ],
+      "product_sku_hash__invalid": [
+        "eq",
+        0
+      ],
+      "hashed_url__invalid": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Не менять регистр и не удалять строки; невалидные ключи исключать только из соответствующей связи после утверждения.",
+    "phase": "basic"
+  },
+  {
+    "id": "03_identifiers_products",
+    "rule": "Обязательные ключи не пусты; непустые session/SKU/URL соответствуют формату HEX64 (проектное правило).",
+    "severity": "high",
+    "checks": {
+      "product_sku_hash__invalid": [
+        "eq",
+        0
+      ],
+      "product_sku_hash__missing": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Не менять регистр и не удалять строки; невалидные ключи исключать только из соответствующей связи после утверждения.",
+    "phase": "basic"
+  },
+  {
+    "id": "03_identifiers_search",
+    "rule": "Обязательные ключи не пусты; непустые session/SKU/URL соответствуют формату HEX64 (проектное правило).",
+    "severity": "high",
+    "checks": {
+      "session_id_hash__invalid": [
+        "eq",
+        0
+      ],
+      "session_id_hash__missing": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Не менять регистр и не удалять строки; невалидные ключи исключать только из соответствующей связи после утверждения.",
+    "phase": "basic"
+  },
+  {
+    "id": "04_exact_payload_browsing",
+    "rule": "Полное совпадение исходных полей без технического ключа. Нулевые повторы не обязательны: различать совпадение payload и ошибку импорта.",
+    "severity": "medium",
+    "checks": {
+      "extra_rows": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Сохранить повторы; исследовать происхождение, без DISTINCT в фактах.",
+    "phase": "full"
+  },
+  {
+    "id": "04_exact_payload_products",
+    "rule": "Полное совпадение исходных полей без технического ключа. Нулевые повторы не обязательны: различать совпадение payload и ошибку импорта.",
+    "severity": "medium",
+    "checks": {
+      "extra_rows": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Сохранить повторы; исследовать происхождение, без DISTINCT в фактах.",
+    "phase": "full"
+  },
+  {
+    "id": "04_exact_payload_search",
+    "rule": "Полное совпадение исходных полей без технического ключа. Нулевые повторы не обязательны: различать совпадение payload и ошибку импорта.",
+    "severity": "medium",
+    "checks": {
+      "extra_rows": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Сохранить повторы; исследовать происхождение, без DISTINCT в фактах.",
+    "phase": "full"
+  },
+  {
+    "id": "05_timestamp_browsing",
+    "rule": "Строгое целое Int64, guard 1900–2299 UTC (консервативная проектная граница, не период датасета), точный round-trip.",
+    "severity": "high",
+    "checks": {
+      "missing": [
+        "eq",
+        0
+      ],
+      "invalid_integer": [
+        "eq",
+        0
+      ],
+      "outside_guard": [
+        "eq",
+        0
+      ],
+      "roundtrip_errors": [
+        "eq",
+        0
+      ],
+      "non_13_digit": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Сохранить epoch ms; неверные timestamps не использовать в временных расчётах, UTC не зона магазина.",
+    "phase": "basic"
+  },
+  {
+    "id": "05_timestamp_search",
+    "rule": "Строгое целое Int64, guard 1900–2299 UTC (консервативная проектная граница, не период датасета), точный round-trip.",
+    "severity": "high",
+    "checks": {
+      "missing": [
+        "eq",
+        0
+      ],
+      "invalid_integer": [
+        "eq",
+        0
+      ],
+      "outside_guard": [
+        "eq",
+        0
+      ],
+      "roundtrip_errors": [
+        "eq",
+        0
+      ],
+      "non_13_digit": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Сохранить epoch ms; неверные timestamps не использовать в временных расчётах, UTC не зона магазина.",
+    "phase": "basic"
+  },
+  {
+    "id": "06_timestamp_ties_browsing",
+    "rule": "Одинаковое время внутри сессии допускается; строгий порядок при равном времени не доказан.",
+    "severity": "medium",
+    "checks": {
+      "tied_groups": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить события; source_row_number только технический tie-break, не фактический порядок.",
+    "phase": "full"
+  },
+  {
+    "id": "06_timestamp_ties_search",
+    "rule": "Одинаковое время внутри сессии допускается; строгий порядок при равном времени не доказан.",
+    "severity": "medium",
+    "checks": {
+      "tied_groups": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить события; source_row_number только технический tie-break, не фактический порядок.",
+    "phase": "full"
+  },
+  {
+    "id": "07_daily_browsing",
+    "rule": "Распределение по техническим UTC-дням; проверить провалы и частичные крайние дни.",
+    "severity": "medium",
+    "checks": {},
+    "decision": "Изучить границы и пропуски; не связывать с реальными календарными датами.",
+    "phase": "full"
+  },
+  {
+    "id": "07_daily_search",
+    "rule": "Распределение по техническим UTC-дням; проверить провалы и частичные крайние дни.",
+    "severity": "medium",
+    "checks": {},
+    "decision": "Изучить границы и пропуски; не связывать с реальными календарными датами.",
+    "phase": "full"
+  },
+  {
+    "id": "08_event_domains",
+    "rule": "Документированные event_type: pageview/event; action: detail/add/purchase/remove или пусто. Непустое товарное действие ожидает SKU.",
+    "severity": "high",
+    "checks": {
+      "known_event": [
+        "eq",
+        1
+      ],
+      "known_action": [
+        "eq",
+        1
+      ]
+    },
+    "decision": "Изучить неизвестные значения и сочетания, не переименовывать и не отбрасывать автоматически.",
+    "phase": "basic"
+  },
+  {
+    "id": "09_action_sku",
+    "rule": "Товарное действие без валидного SKU ограничивает SKU-атрибуцию; SKU без action не обязательно ошибка.",
+    "severity": "high",
+    "checks": {
+      "action_without_valid_sku": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить событие для анализа сессии; отдельно ограничить атрибуцию по SKU.",
+    "phase": "basic"
+  },
+  {
+    "id": "10_catalog_key",
+    "rule": "Каталог должен быть 1:1 по валидному SKU для dimension join; разные payload одного SKU требуют решения.",
+    "severity": "high",
+    "checks": {
+      "repeated_skus": [
+        "eq",
+        0
+      ],
+      "conflicting_skus": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Не использовать ANY JOIN для скрытия конфликтов; dimension только после решения.",
+    "phase": "basic"
+  },
+  {
+    "id": "12_array_status",
+    "rule": "Четыре статуса раздельно; SQL использует ограниченную грамматику наблюдавшихся списков. Missing не равно zero.",
+    "severity": "high",
+    "checks": {
+      "result_status": [
+        "ne",
+        "invalid"
+      ],
+      "click_status": [
+        "ne",
+        "invalid"
+      ],
+      "queries_with_repeated_results": [
+        "eq",
+        0
+      ],
+      "queries_with_repeated_clicks": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить последовательность и повторы, сверить статусы с полным Python-парсером.",
+    "phase": "basic"
+  },
+  {
+    "id": "13_clicks_outside",
+    "rule": "Сравнивать только запросы с двумя известными списками; клики вне выдачи не теряются.",
+    "severity": "medium",
+    "checks": {
+      "queries_with_outside": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Сохранить аномалии; не приписывать позицию клику вне выдачи.",
+    "phase": "full"
+  },
+  {
+    "id": "14_array_lengths",
+    "rule": "Распределение длин по статусам; технические нули missing/invalid не являются бизнес-нулём.",
+    "severity": "medium",
+    "checks": {},
+    "decision": "Изучить хвосты; квантили приближённые TDigest.",
+    "phase": "full"
+  },
+  {
+    "id": "15_session_coverage",
+    "rule": "Сессии из объединения обоих логов; row-level JOIN на session_id_hash потенциально many-to-many. Охват логов не доказывает полноту сессии. Сравнить browsing/search matched rows с join rows; коэффициент = выход / соответствующий вход, при нуле не определён.",
+    "severity": "high",
+    "checks": {},
+    "decision": "Не соединять сырые факты по сессии; агрегировать до одной строки на session или явно определять атрибуцию.",
+    "phase": "full"
+  },
+  {
+    "id": "16_session_eda",
+    "rule": "Наблюдаемая длительность max−min по обоим логам; только сессии без невалидного времени для длительности; 24ч диагностическая граница, не критерий удаления.",
+    "severity": "medium",
+    "checks": {},
+    "decision": "Оставить длинные и нулевые сессии; изучить хвосты и полноту.",
+    "phase": "full"
+  },
+  {
+    "id": "17_boundary_sessions",
+    "rule": "Близость к глобальным наблюдаемым границам 1ч/24ч: чувствительность к возможной цензуре, не доказательство. Границы рассчитаны по строкам с валидным session ID и временем, включая сессии с частично невалидным временем.",
+    "severity": "medium",
+    "checks": {},
+    "decision": "Не удалять пограничные сессии; на этапе 05 сравнить чувствительность метрик.",
+    "phase": "full"
+  },
+  {
+    "id": "18_sku_coverage_browsing",
+    "rule": "Покрытие по уникальным валидным SKU и вхождениям; множитель каталога на вхождение рассчитывается без физического взрыва JOIN.",
+    "severity": "high",
+    "checks": {
+      "multi_match_skus": [
+        "eq",
+        0
+      ],
+      "unmatched_occurrences": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить отсутствующие метаданные через LEFT JOIN после проверки уникальности; не подменять неизвестной категорией без флага.",
+    "phase": "full"
+  },
+  {
+    "id": "18_sku_coverage_clicks",
+    "rule": "Покрытие по уникальным валидным SKU и вхождениям; множитель каталога на вхождение рассчитывается без физического взрыва JOIN.",
+    "severity": "high",
+    "checks": {
+      "multi_match_skus": [
+        "eq",
+        0
+      ],
+      "unmatched_occurrences": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить отсутствующие метаданные через LEFT JOIN после проверки уникальности; не подменять неизвестной категорией без флага.",
+    "phase": "full"
+  },
+  {
+    "id": "18_sku_coverage_results",
+    "rule": "Покрытие по уникальным валидным SKU и вхождениям; множитель каталога на вхождение рассчитывается без физического взрыва JOIN.",
+    "severity": "high",
+    "checks": {
+      "multi_match_skus": [
+        "eq",
+        0
+      ],
+      "unmatched_occurrences": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Оставить отсутствующие метаданные через LEFT JOIN после проверки уникальности; не подменять неизвестной категорией без флага.",
+    "phase": "full"
+  },
+  {
+    "id": "19_catalog_category",
+    "rule": "Пустые категории допустимы; HEX-сегменты через / наблюдались в выборке, глубина 1–3 не гарантируется.",
+    "severity": "medium",
+    "checks": {
+      "category_status": [
+        "ne",
+        "other"
+      ]
+    },
+    "decision": "Не отбрасывать SKU без категории, не навязывать глубину.",
+    "phase": "full"
+  },
+  {
+    "id": "20_search_histogram",
+    "rule": "Распределение числа строк поиска на сессию по объединению логов; не итоговый KPI.",
+    "severity": "low",
+    "checks": {},
+    "decision": "Использовать только как EDA; учесть возможную цензуру и пропуски.",
+    "phase": "full"
+  },
+  {
+    "id": "21_source_order_browsing",
+    "rule": "Проверка соседних валидных строк в порядке источника внутри сессии; хронологичность файла не гарантируется.",
+    "severity": "medium",
+    "checks": {
+      "inversions": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Порядок источника не использовать как время события.",
+    "phase": "full"
+  },
+  {
+    "id": "21_source_order_search",
+    "rule": "Проверка соседних валидных строк в порядке источника внутри сессии; хронологичность файла не гарантируется.",
+    "severity": "medium",
+    "checks": {
+      "inversions": [
+        "eq",
+        0
+      ]
+    },
+    "decision": "Порядок источника не использовать как время события.",
+    "phase": "full"
+  }
+]

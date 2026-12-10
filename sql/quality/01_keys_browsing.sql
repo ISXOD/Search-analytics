@@ -1,0 +1,1 @@
+SELECT count() AS n_rows, uniqExact(source_row_number) AS unique_rows, uniqExact(source_file_version) AS versions, min(source_row_number) AS min_row, max(source_row_number) AS max_row, countIf(NOT match(source_file_version, '^[0-9a-fA-F]{64}$')) AS bad_version_format FROM analytics.raw_browsing

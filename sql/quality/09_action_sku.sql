@@ -1,0 +1,1 @@
+SELECT countIf(product_action!='' AND NOT match(product_sku_hash, '^[0-9a-fA-F]{64}$')) AS action_without_valid_sku, countIf(product_action='' AND match(product_sku_hash, '^[0-9a-fA-F]{64}$')) AS sku_without_action FROM analytics.raw_browsing

@@ -1,0 +1,10 @@
+{
+  "product_skus_hash": {
+    "status": "multiIf(product_skus_hash='', 'missing', match(product_skus_hash,'^\\\\s*\\\\[\\\\s*\\\\]\\\\s*$'), 'explicit_empty', match(product_skus_hash,'^\\\\s*\\\\[\\\\s*(?:(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\")(?:\\\\s*,\\\\s*(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\"))*\\\\s*,?\\\\s*)?\\\\]\\\\s*$'), 'present', 'invalid')",
+    "digest": "hex(SHA256(arrayStringConcat(if(multiIf(product_skus_hash='', 'missing', match(product_skus_hash,'^\\\\s*\\\\[\\\\s*\\\\]\\\\s*$'), 'explicit_empty', match(product_skus_hash,'^\\\\s*\\\\[\\\\s*(?:(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\")(?:\\\\s*,\\\\s*(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\"))*\\\\s*,?\\\\s*)?\\\\]\\\\s*$'), 'present', 'invalid')='present', extractAll(product_skus_hash, '[0-9a-fA-F]{64}'), CAST([], 'Array(String)')), ',')))"
+  },
+  "clicked_skus_hash": {
+    "status": "multiIf(clicked_skus_hash='', 'missing', match(clicked_skus_hash,'^\\\\s*\\\\[\\\\s*\\\\]\\\\s*$'), 'explicit_empty', match(clicked_skus_hash,'^\\\\s*\\\\[\\\\s*(?:(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\")(?:\\\\s*,\\\\s*(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\"))*\\\\s*,?\\\\s*)?\\\\]\\\\s*$'), 'present', 'invalid')",
+    "digest": "hex(SHA256(arrayStringConcat(if(multiIf(clicked_skus_hash='', 'missing', match(clicked_skus_hash,'^\\\\s*\\\\[\\\\s*\\\\]\\\\s*$'), 'explicit_empty', match(clicked_skus_hash,'^\\\\s*\\\\[\\\\s*(?:(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\")(?:\\\\s*,\\\\s*(?:\\'[0-9a-fA-F]{64}\\'|\"[0-9a-fA-F]{64}\"))*\\\\s*,?\\\\s*)?\\\\]\\\\s*$'), 'present', 'invalid')='present', extractAll(clicked_skus_hash, '[0-9a-fA-F]{64}'), CAST([], 'Array(String)')), ',')))"
+  }
+}

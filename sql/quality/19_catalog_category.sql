@@ -1,0 +1,1 @@
+SELECT multiIf(category_hash='','missing',match(category_hash,'^[0-9a-fA-F]+(/[0-9a-fA-F]+)*$'),'hex_path','other') AS category_status, if(category_hash='',0,length(splitByChar('/',category_hash))) AS path_depth,count() AS n_rows FROM analytics.raw_products GROUP BY category_status,path_depth ORDER BY category_status,path_depth

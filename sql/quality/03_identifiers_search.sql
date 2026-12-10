@@ -1,0 +1,1 @@
+SELECT count() AS n_rows, countIf(session_id_hash='') AS session_id_hash__missing, countIf(session_id_hash!='' AND NOT match(session_id_hash, '^[0-9a-fA-F]{64}$')) AS session_id_hash__invalid FROM analytics.raw_search
