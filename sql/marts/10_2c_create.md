@@ -1,0 +1,15 @@
+# Stage 10.2c | Create empty production marts
+
+Pinned server synthetic integration: `data/metrics/marts_102b_20261214T044335Z_f055d0b95dd1`. Pinned prepare: `data/metrics/marts_102a_20261214T043759Z_a2192feb`. Run from root:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_marts_102c.py --create
+```
+
+This step is within the user's explicit approval of DDL and loading. It creates exactly 21 empty analytics fact/diagnostic tables and one empty `analytics.mart_build_registry` using the pinned DDL generator; no INSERT, DROP, TRUNCATE, ALTER, role/config change, publication or BI connection. No permanent BI views yet: final dataset views and semantic filter controls belong to 10.5, after loading/reconciliation. The empty registry gate is tested as a read-only SELECT on `mart_kpi`; this is not a new server test of nonempty publication. Nonempty synthetic registry behavior was tested in 10.2b.
+
+Preconditions: pinned manifests and hashes, including 102b test-object inventory and source/code anchors, HEAD, ignore policy, server identity, exact existing upstream SHOW CREATE/DESCRIBE/grants compared to 101a, and ordinary-session write grants. The namespace guard permits exactly the recorded test objects from the successful 102b run and no other `mart_*`/`bi_*` objects before creation. It deliberately stops on any existing production name, even if it looks compatible. Test objects stay unchanged. Current source counts/versions must be rechecked immediately before real loading in 10.3; no raw count scans here. Source versions/counts are not a full fingerprint. At least 2 GiB free in the local metrics filesystem is required, not a guarantee of server disk capacity.
+
+Each generated table is checked against the exact declared columns/types, absence of column defaults, and actual tested engine/sorting/primary/partition/sampling key metadata. `count()` must be zero for every table. The registry is created last and remains empty; no build ID is published. DDL is not transactional across tables. Use only a single writer and do not start parallel runs. `production_objects.json` records intended names before the first CREATE. On STOP, some tables may already exist; do not retry automatically or manually remove anything. Send safe terminal output only and inspect the recorded inventory locally. Any recovery/cleanup requires separate review and explicit authorization. No automatic reuse of partially created objects.
+
+`--reference-only` tests namespace, target allowlist, schema/engine metadata and emptiness guards offline, not actual ClickHouse execution. `--create` executes the authorized CREATE statements and writes a PASS manifest under ignored `data/metrics/marts_102c_*/` only after all checks. The manifest contains local input hashes, actual key metadata and the output inventory hash; do not share its contents. Next step 10.3 will revalidate source versions/counts and load the first subset of verified aggregates under a new build ID, which remains unpublished until all 21 tables reconcile.

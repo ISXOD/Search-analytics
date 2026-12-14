@@ -1,0 +1,80 @@
+# Stage 10 | Marts dictionary (10.1b design, not deployed)
+
+Authority: metrics_spec.md 1.0; metrics/funnel/segmentation/statistics_output_schema.md; actual builders 06–09. The attached source archive is commit b39089b. This draft is not proof of live objects. The 10.1b runner fixes the exact local TSV header mapping, typed columns, counts and diagnostic keys in physical_plan.json. This contract is proposed for approval; DDL and JSON projection tests follow in 10.2.
+
+## Design
+
+Aggregate-first; no raw JOIN, session fact, query fact or membership bridge in the initial release. The product requirements are fixed validated cuts rather than arbitrary interactive cross-filtering. A detailed fact/bridge would require a separate contract and exact distinct reconciliation. No user/session/SKU IDs, embeddings, arrays of products or action rows in BI. No cloud. Category keys are local sensitive codes. No new KPI. Use 06 as authority for unsegmented base KPI, 078 for unsegmented funnels/attribution, 08 for segmented versions only, 09 for frozen inference/scenarios. Duplicate values across domains are not additive.
+
+Proposed physical families below are logical contracts; diagnostics with distinct grain may need separate narrow tables, not a wide fan-out JOIN. `build_id` prefixes every key; unique within each table independently, not guaranteed by MergeTree. `period_kind` derived from scope/date_basis/period_start: snapshot / boundary / known_time / unknown_time; not a new KPI. `period_end` exclusive. For source scope baseline/exclude_* preserve scope; do not collapse into snapshot. In key descriptions S = (scope,date_basis,period_start); G = (segment_type,segment_status,segment_key). NULL key components are compared null-safely. Segment code is String in storage, including price text; typed ordering for price separately. Unknown uses NULL + distinct status. No run-local segment_id reused as global key. Keep source record_id and model_id unchanged; base model not_applicable. `source_run`/`source_file` for traceability, not extra dimensions to aggregate across.
+
+| Proposed family | Pinned source | Grain after build_id | Components / restrictions |
+|---|---|---|---|
+| mart_kpi | 06 snapshot/dynamics/boundary | record_id × S | record_type, n,d,value,unit, four M08 components; separate BI views for time/boundary/snapshot and metric/diagnostics; D_Q duplicated by basis intentionally |
+| mart_kpi_boundary_comparison | 06 boundary_comparison | scope × record_id | baseline, scenario, delta, excluded population repeated; never sum |
+| mart_funnel | 078 funnel_snapshot/dynamics/boundary | record_id × model_id × S × stage | Ni,N1,Nprev, losses, rates, click coverage and optional tie diagnostics; repeated fields not additive across stages |
+| mart_attribution | 078 attribution_snapshot/dynamics/boundary | record_id × model_id × S | n,d,value,unit, quality; D_M25_FIXED_E diagnostic |
+| mart_attribution_coverage | 078 attribution_coverage_dynamics/boundary, model_coverage | source-specific grain, status; separate datasets if not same shape | exact components and coverage, no duplication across status/model |
+| mart_model_comparison / mart_funnel_boundary_comparison | 078 model_comparison/boundary_comparison | model_id × record_id × stage (nullable); boundary adds scope, rate_type | comparisons, not additive. See exact 10.1b mapping below |
+| mart_population | 078 session_population_dynamics/boundary_populations | S or boundary scope, distinct datasets | repeated D_POP components; context, not joined to stage rows |
+| mart_segment_kpi | 082/083/084 snapshots + 085 query/session dynamics | record_id × model_id × S × G | n,d,value,unit,population_denominator,coverage,status,M08 components where applicable |
+| mart_segment_funnel | 084/085 session_funnel_snapshot/dynamics | record_id × model_id × S × G × stage | Ni,N1,Nprev, losses, coverage, population denominator, statuses |
+| mart_opportunity / mart_opportunity_week | 086 opportunity_snapshot/weekly_reference | record_id × model_id × S × G × nullable stage | frozen observed/ref n,d, rule, peer_count, gap_pp, coverage/status; snapshot rank/opportunity, weekly eligibility; shortlist from JSON as annotation without fan-out |
+| mart_statistics | 093 inference + 091b plan + 092a component index | record_id × segment_type × entry_index | focal and pooled diagnostics, CI low/high, SE,p_raw,p_holm, family/selection/status/flags, peer rule; immutable frozen plan |
+| mart_statistics_peers | 093 peers + 092a component_index | comparison key × component_id | exact peer component diagnostics; one-to-many drill-down only, no join into KPI cards |
+| mart_sensitivity | 094 sensitivity | comparison key × scenario | focal/peer/reference n,d; status, direction, delta, coverage; peer subrows if needed, not summed across scenarios |
+| mart_experiment_design / mart_experiment_scenarios | 095 experiment_design | one design per build; scenario ordinal (verify uniqueness with scenario parameters) | screening/design context, prospective sample size and MDE; experiment_status=not_run, conditional_example or exploratory_candidate |
+
+081c dictionary and 085 selection are metadata: validate dictionary uniqueness and join on complete G or resolve once during load; avoid BI joins where denormalized display label is enough. 086 shortlist can be empty, represent no selections rather than invent one. Simulation/benchmark are synthetic/engineering artifacts, not business KPI. 096 report_validation is audit metadata. Keep all source payload fields needed for quality/diagnostics, or explicitly document local-only audit fields; never infer a missing value from another model. Exact ancillary table splitting is fixed below.
+
+## Types and storage proposal
+
+UInt64 for nonnegative exact integer counts and sufficient statistics, nullable when source says not applicable. For sum_d_squared use actual validated range (UInt128/Decimal if UInt64 insufficient). Float64 nullable for rates, CI, deltas and scenario quantities; finite only, exact components preserved. UInt8 for stage and bool with range check; Date/Nullable(Date) for periods after verifying actual range (Date32 if needed); String for IDs, statuses, units and textual fields, optionally LowCardinality for small verified domains. No NULL to zero coercion. Strings containing tabs/backslashes decoded according to actual TSV writer, not blindly ClickHouse TabSeparated escaping; strict JSONEachRow transport with JSON null is a candidate. Validate exact keys and typed fields before insert.
+
+Plain MergeTree for immutable rebuildable aggregate batches; no MV, ReplacingMergeTree, partitions per day or automatic dedup. Candidate ORDER BY prefix `(build_id,scope,date_basis,record_id,model_id,...)` or comparison key for statistics. Use nonnullable sort projection (isNull flag + coalesced value) for nullable key fields if needed; flag distinguishes NULL from legitimate values. Physical order starts with build_id then logical key; tune only after measured queries and rows; no claim of faster scans yet. One immutable build namespace with common build ID; publish only after all tables validate, with one explicit build selection (candidate registry or BI configuration). Rollback selects previous complete build; do not claim multi-table atomicity. No DROP/TRUNCATE, no grants change without separate approval. For small frozen aggregates full rebuild is simpler than incremental refresh; version change requires upstream reconciliation first.
+
+
+## 10.1b physical mapping (approval candidate)
+
+Each row has `build_id`, `source_run`, `source_file` plus typed source fields. `source_run` resolves against the pinned runs in the local plan. All keys below are prefixed by `build_id`, and are compared independently of physical ordering. No fact-to-fact JOIN in BI. No new source computations.
+
+| Physical table | Exact source files (stage) | Logical key after build_id |
+|---|---|---|
+| mart_kpi | 06 snapshot, dynamics, boundary TSV | record_id, scope, date_basis, period_start |
+| mart_kpi_boundary_comparison | 06 boundary_comparison TSV | scope, record_id |
+| mart_funnel | 078 funnel_snapshot, funnel_dynamics, funnel_boundary TSV | record_id, scope, date_basis, period_start, model_id, stage |
+| mart_attribution | 078 attribution_snapshot, attribution_dynamics, attribution_boundary TSV | record_id, scope, date_basis, period_start, model_id |
+| mart_attribution_coverage | 078 attribution_coverage_dynamics, attribution_coverage_boundary TSV | preceding KPI key + status |
+| mart_model_comparison | 078 model_comparison TSV | model_id, record_id, stage |
+| mart_model_coverage | 078 model_coverage TSV | model_id, diagnostic |
+| mart_funnel_boundary_comparison | 078 boundary_comparison TSV | scope, record_id, model_id, stage, rate_type |
+| mart_population | 078 session_population_dynamics TSV | record_id, scope, date_basis, period_start, model_id |
+| mart_boundary_population | 078 boundary_populations TSV | scope |
+| mart_segment_kpi | 082 category_price_snapshot; 083 result_size_snapshot; 084 session_snapshot; 085 query_dynamics, session_dynamics TSV | record_id, scope, date_basis, period_start, model_id, segment_type, segment_status, segment_key |
+| mart_segment_funnel | 084 session_funnel_snapshot; 085 session_funnel_dynamics TSV | segment KPI key + stage |
+| mart_opportunity | 086 opportunity_snapshot TSV | segment KPI key + stage |
+| mart_opportunity_week | 086 weekly_reference TSV | segment KPI key + stage |
+
+Source headers must match the 101a inventory and hashes. The 101b plan lists each original header in order, total source bytes and row count locally, a union of source columns per physical table, exact logical key, and target types. Union fills only truly absent columns with NULL, not zero. Source `d_*` diagnostics are exact nonnegative counters; base M08 has four exact counts; source-defined percentage, delta, mean and opportunity fields are Float64, nullable. Source fields not in key are conservatively nullable to permit union and diagnostic applicability; required fields validated before insertion. `stage` UInt8 with domain 1..4; comparison/opportunity stage nullable; funnel stage semantically required. `period_start/end` Nullable(Date32), range checked, exclusive end. `eligible_for_weekly_screen` UInt8 0/1; all nonnegative components UInt64. Unknown segment keys and unknown dates remain NULL. Category/price dictionary from 081c is not the dictionary of result-size or session bins: these use the explicit source enums of 083/084. No run-local dictionary IDs in general fact tables. No separately materialized segment dimension in v1; validated labels/keys directly on fact. A segment key is unique only with segment_type + segment_status and build_id. No synthetic rows for empty period or missing series.
+
+### JSON physical projections
+
+The JSON input chain is validated using existing 09.6 validator plus 101b physical key and count-range review. JSON source-to-column projection, exact typed row roundtrip, optional field handling and negative tests are a 10.2 gate. Keys below are fixed, not inferred from observed ordering except explicit scenario_index.
+
+| Table | Key after build_id | Projection |
+|---|---|---|
+| mart_statistics | record_id, segment_type, entry_index | comparison.rule, focal segment_status/key, selected, in_family, exclusion_reason, focal n/d and cluster diagnostic fields, pooled_reference diagnostics nullable, union_clusters, population_denominator, coverage_percent, rate_percent, reference_n/d/percent, gap_pp, relative_gap_percent, ci_low_pp, ci_high_pp, se_pp, p_raw, p_holm, holm_reject_exploratory, p_reason, status, flags, family_size, analysis_status=exploratory |
+| mart_statistics_peers | comparison key + component_id | peer n/d and cluster diagnostics, resolved peer segment_type/status/key using 092a component_index; one peer per fixed component; no fan-out into comparison cards |
+| mart_sensitivity | comparison key + scenario | rule, focal_n/d, reference_n/d, rate_percent, reference_percent, gap_pp, relative_gap_percent, delta_gap_pp, direction, population_denominator, coverage_percent, small_focal_or_peer, status, nullable excluded_sessions/queries; summary flags from one matching comparison only when needed |
+| mart_sensitivity_peers | comparison key + scenario + component_id | peer n/d, fixed component reference; separate drill-down, never summed across scenarios |
+| mart_experiment_screening | comparison key | selection_order, segment_key, gap_pp, ci_low/high_pp, p_holm, inference_status, flags, screen_pass, reasons, summary flags and scenario_count; may have zero rows |
+| mart_experiment_design | no additional key (one row/build) | experiment_status=not_run, design status, nullable candidate comparison key, source, eligibility, treatment/control, assignment/unit/exposure/outcome/hypothesis, gate/missing/srm/stopping/baseline/assignment_risk, guardrails and limitations; primary planning parameters and counts from sample_size_primary |
+| mart_experiment_scenarios | scenario_index (zero-based frozen grid order) | baseline_percent, treatment_percent, mde_pp, relative_mde_percent, alpha, power_target, n_per_arm, total_n, normal_approx_power, independent_power_inversion_n, expected_control_events, expected_treatment_events, experiment_status=not_run |
+
+JSON exact integer counts UInt64, sum_d_squared UInt128 after range guard; nullable pooled components, CI and missing statistics. Float64 for finite scalar rates, gap, p, SE, power and expected event counts. Boolean flags UInt8 (nullable for not applicable), strings and Array(String) for controlled statuses/text/flags/reasons, candidate key nullable. Nested design guardrails may be encoded as separate named JSON String for local display or projected into typed rows at 10.2 without changing semantic key of design. `scenario_index` UInt64; parameter tuple (baseline_percent,mde_pp,power_target,alpha) also independently unique; stable frozen grid order, not a rank. The source `comparison_plan`, component_index and report validation are provenance, not extra fact tables; bootstrap pilot/control/central diagnostics, synthetic simulation, benchmark, sensitivity boundary_populations and alternative_global remain local audit JSON, not silently turned into KPI. `shortlist_family` is present in 086 snapshot and empty shortlist is valid; 085 selection governs available series, not a new factual join.
+
+### Publication, storage and rollback
+
+14 TSV-backed fact/diagnostic tables + 7 JSON-backed tables (some can have zero rows), plus a small build registry/control table if approved in 10.2. This separation is driven by distinct grain rather than one table per input file. Immutable MergeTree, no partition key for the initial small aggregate layer. ORDER BY `(build_id, logical key...)`, nullable key components represented by a null flag plus typed fallback; use independent exact uniqueness checks across source files and after loading. Never use ReplacingMergeTree/ANY JOIN to conceal duplicates. Source byte counts and row counts in 101b plan are size estimates only; actual compressed part bytes and read cost measured after loading. No full raw scans beyond the existing source metadata/count gate; no complete content fingerprint.
+
+Stage with a new common build_id, validate all tables and exact source reconciliation, and only then append a complete-build marker and explicitly pin BI datasets to that ID. Do not select max/latest automatically. Keep old build rows untouched; a failed/partial build is never selected; retry with new ID and separately approved cleanup. Rollback pins previous verified ID. No claim of multi-table transactional publication. Views do not depend on raw/staging scans. A registry is an application control, not a DB transaction; every consumer must pin one approved ID across all queries. This publication mechanism and synthetic recovery tests are required in 10.2/10.5, not completed by read-only 10.1b. No writes, grants changes, or new BI credentials on this step.

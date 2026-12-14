@@ -1,6 +1,6 @@
 # Search Analytics | Контекст проекта
 
-Актуальная редакция: 14.12.2026. Этапы 06–08 завершены, коммиты `6cc498d`, `bcd4878`, `943ebf0` подтверждены. 09.1a–09.6: PASS по локальным логам; 09.7: финальная сверка и подготовка Git, коммит ожидает подтверждения. Исторические разделы 1–14 сохранены; актуальный статус в разделе 15. Реальные результаты остаются локально в игнорируемом `data/metrics/`.
+Актуальная редакция: 14.12.2026. Коммиты 06–09 (`6cc498d`, `bcd4878`, `943ebf0`, `b39089b`) подтверждены. Этап 10: 10.1a–10.5b PASS, локальные витрины опубликованы; 10.6: финальная сверка и подготовка Git, коммит ожидает подтверждения. История разделов 1–15 сохранена; актуальный статус в разделе 16. Реальные результаты остаются локально в игнорируемом `data/metrics/`.
 
 ## 1. Цель и бизнес-задача
 
@@ -695,3 +695,27 @@ Query membership хранит result, click, matched_click, purchase разде�
 09.7 проверяет сохранённые stage09 outputs, code/manifest anchors и compact report, не повторяет тяжёлые upstream вычисления; до коммита проверить staged allowlist и diff. Удаления stage07_prompt.md и stage08_prompt.md не включать автоматически. Не публиковать реальные результаты без письменного разрешения Coveo.
 
 Следующий этап 10: аналитические витрины данных. Использовать `docs/metrics_output_schema.md`, `docs/funnel_output_schema.md`, `docs/segmentation_output_schema.md`, `docs/statistics_output_schema.md` и проверенные локальные outputs 06–09. Статистику/эксперимент отделить от KPI; хранить точные компоненты, grain, модель, scope, date_basis, coverage и NULL. Не суммировать overlapping memberships, разные модели, сценарии и временные основы; не усреднять rates, M08 из четырёх компонентов, воронки из Ni. Сначала план витрин, проверка контрактов и synthetic oracle; постоянные объекты ClickHouse только после согласования. BI этап 11, финальная упаковка этап 12. Промт передачи и свежие Git log/status сообщить в новом чате; реальные файлы не прикладывать.
+
+## 16. Этап 10: аналитические витрины ClickHouse
+
+10.1a–10.5b PASS по локальным логам; 10.6 повторно проверяет закреплённые manifests, опубликованный маркер, таблицы и VIEW без DDL/INSERT. HEAD этапа 09 `b39089b` подтверждён, hash нового коммита ещё неизвестен. Исходные хешированные `docs/marts_dictionary.md`, `docs/bi_semantic_contract.md`, `sql/marts/README.md` и runners не изменены; их проектные статусы уточняются в `docs/marts_deployed_interface.md`, `sql/marts/STAGE_10.md` и `reports/marts.md`. Полная фактическая схема, типы, логические ключи и список VIEW находятся в `docs/marts_deployed_interface.md`; точный DDL и plan в закреплённых локальных каталогах.
+
+В базе analytics созданы 21 аналитическая MergeTree-таблица (14 TSV и 7 JSON), `mart_build_registry` и 59 обычных VIEW `mart_bi_*`. Один build_id, обязательный явный фильтр одинакового build во всех BI-запросах; VIEW допускают только build с ровно одним маркером PASS. Не latest/max, не суммировать разные builds. Aggregate-first; никакой детальной session/query/bridge витрины, raw JOIN, MV или партиционирования. ORDER BY build_id + ключ с отдельным null-флагом и typed fallback; уникальность проверяется независимо. UInt64/UInt128 для точных счётчиков, Float64 с tolerance 1e-9, nullable NULL не равен 0. Повтор загрузки проверен с заблокированным INSERT, один исполнитель; частичный build не публикуется. Синтетическая проверка выбора двух builds и отклонения invalid markers PASS, production rollback к предыдущей сборке не проверен: она первая. Нет многообъектной транзакции. Тестовые объекты 102b/105b сохранены, не BI источники. DDL/INSERT были явно согласованы, raw/staging/grants/конфигурация не менялись.
+
+06–09 переиспользованы без нового расчёта raw KPI, атрибуции или статистики. Точные ключи/компоненты и NULL, Float64, day→week M05/M08/M09/M15 и сегментные M09/M25/M06/M15, opportunity/peers/sensitivity/design, 59 срезов и публикация PASS. Source versions/counts и SHOW CREATE совпали; это не полный raw fingerprint. M10/M16/M17 blocked, M11 proxy, M20 explicit empty, statistics exploratory, experiment not_run. Нельзя считать PASS доказательством эффекта, значимости или causal uplift. Семантика BI по исходному контракту; day/week/snapshot/boundary и модели не смешивать, M08 из четырёх компонентов, rates из сумм n/d только по disjoint grain, не SUM/AVG rates. Category/price overlap и независимые агрегаты не поддерживают произвольные distinct totals/cross-filters. Unknown ≠ empty ≠ zero. Opportunity/frozen peers, p/CI/Holm и сценарии неаддитивны. VIEW разделяют scope и segment_type, но сами не запрещают неправильную агрегацию; BI должен соблюдать контракт.
+
+Benchmark 105a: 5 workloads × 5 direct trials; 105b: 5 × 2 × 5 парных direct/VIEW, max_threads=1, первое наблюдение не cold, кеш неконтролируемый, wall включает Docker/client/transfer; query_log counters только при наличии. Реальные времена, размер, ресурсы, значения, hashes и build_id остаются локально. Нет raw baseline или измерения BI latency; thread sweep не выполнялся для лёгких агрегатов. Отдельная роль BI, подключение, драйвер, dashboard и production rollback не проверены. Не отправлять данные в облако, не публиковать реальные производные результаты без письменного разрешения Coveo; отдельная синтетика для публичной демонстрации.
+
+Закреплённые каталоги под `data/metrics/`:
+
+- 10.1a: `marts_101a_20261214T041219Z_ed1a5eff`
+- 10.1b: `marts_101b_20261214T042841Z_d4b8fb5e`
+- 10.2a: `marts_102a_20261214T043759Z_a2192feb`
+- 10.2b: `marts_102b_20261214T044335Z_f055d0b95dd1`
+- 10.2c: `marts_102c_20261214T045351Z_e55543b2`
+- 10.3: `marts_103_20261214T050054Z_71672b52`
+- 10.4: `marts_104_20261214T050750Z_e0778f4c`
+- 10.5a: `marts_105a_20261214T051706Z_5c8397a5`
+- 10.5b: `marts_105b_20261214T052511Z_e7d146a1`
+
+10.6 создаёт локальный `marts_106_*` с финальным manifest и `marts.local.md` (численные benchmark, размер, ресурсы и timings). Никакие локальные JSON/TSV/HTML/отчёты и build_id не передавать в чат или Git. Перед коммитом проверить selective allowlist, staged diff --stat/--check, исключить посторонние удаления промтов. Далее 11: выбрать локальный BI после проверки технических и лицензионных ограничений, отдельно согласовать минимальный read-only доступ, закрепить один опубликованный build, подтвердить семантику реальных карточек, проверить фильтры, визуально проверить dashboard и подготовить синтетическую демоверсию для портфолио. Следующий этап 12: финальная упаковка. Не заявлять, что dashboard уже реализован.
