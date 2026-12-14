@@ -1,0 +1,13 @@
+# 08.1b | Local provenance and catalog gate
+
+Run from the repository root with Windows Python 3.13 stdlib. Existing 08.1a files and original fixtures are required. No package installation, database writes, or re-attribution. All real output is kept under git-ignored `data/metrics/segmentation_081b_*`.
+
+```
+.\.venv\Scripts\python.exe .\scripts\run_segmentation_081_preflight.py --approve-production
+```
+
+The runner first repeats the small 08.1a synthetic checks and tests the new catalog, exact Decimal and hash guards. It then verifies the explicitly selected 06 and 071–078 manifests, compares the consumed files to their own output hashes and the final assembly input anchors, verifies the base/final code hashes and primary Last-touch index. Hashes are streamed and cached once per file. Alternative-model action files are not reread in this block; verify them on demand. The paths in RUNS and DQ correspond to the supplied stage-08 handoff; never automatically choose a different latest run. A mismatch stops the calculation; do not edit an old manifest to make it pass.
+
+Next it verifies local DQ status and price evidence, the current server identity, staging VIEW presence, source versions and raw row counts. It reads two complete small catalog projections (raw and staging), independently compares exact technical keys, SKU, nullable category, raw price, unique SKU and the Decimal status/value for every row. Catalog key and price status counts must reconcile to prior DQ. No category names are inferred. Outputs: `catalog.jsonl` (typed catalog with raw price, one row per technical key), `catalog_profile.json`, `source_metadata.tsv`, sanitized console status and local SQL stderr, and `manifest.json`. Actual stderr may contain real values and must stay local. A run without PASS manifest is unusable. Catalog projection uses no embeddings and is small enough to validate in memory; no large fact join. Limits retain 1 thread, 3 GiB, 300 s. No new raw/staging full fact scan beyond source metadata/count queries; no full database fingerprint, current versions/counts do not rule out arbitrary same-version mutations. Previous DQ evidence did not itself record a full DB fingerprint. If snapshot changes, repeat DQ/staging and dependent calculations. File size/mtime checks detect ordinary changes during the run, not adversarial changes.
+
+Only console PASS/STOP, run path and timings may be shared. Do not send catalog, profile, source metadata, manifests, stderr, or raw data. Next block 08.1c consumes the verified catalog and control/action streams; no membership is built here. `--reference-only` runs without server or production files.

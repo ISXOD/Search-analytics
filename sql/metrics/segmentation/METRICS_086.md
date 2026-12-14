@@ -1,0 +1,28 @@
+# 08.6: descriptive opportunity screening
+
+Run from the repository root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_segmentation_086.py --approve-production
+```
+
+Without flags, only synthetic checks. Reads pinned 082–085 compact TSVs (and metadata/manifests); verifies the 085 input anchors, hashes and source versions. No database or query membership scans, no new dependencies. No changes to prior files. Outputs under git-ignored `data/metrics/segmentation_086_*`. Do not send real outputs or counts to chat.
+
+## Reference and scope
+
+- Rank low M09/M25 (result_size), M27/M28 (each category level and price separately), M04/M05/M06/M24 and cumulative M15 stage 4 (search_count). M06/M07 for session_type are diagnostic only. M08, means and coverage are not opportunity metrics. The input snapshot and dynamics retain other KPI. No ranking of missing/invalid/unknown, zero-result or zero-search groups; keep these rows in diagnostic output. They may have a mathematical gap but are not ranked or shortlisted. Zero array does not establish zero results in reality.
+- Eligible peers: present segments, denominator >=100, exclude zero-result and zero-search groups. For disjoint partitions: leave-one-out pooled numerator/denominator among other eligible segments of the same metric/model/segment type and period. For overlapping membership: unweighted median of other eligible segment rates within the same level or price dimension, at least two peers. This is a segment-level comparator, not an overall query CTR, not a population-wide rate, not a counterfactual. No summing overlapping memberships. Peer set can differ by focal segment and period. All rates derive from integer components with exact Fraction arithmetic, then serialize as Float64 percentages.
+- `gap_pp = 100*(reference - segment rate)`; positive indicates lower observed rate. `opportunity_count = denominator * max(0, gap_pp/100)`; not order count, money, uplift or prediction. Rank positive gaps only within `(record_id, model_id, segment_type)`, deterministic key tie-break. Do not compare rank or opportunity across metrics or sum across segments. M28/M25 units are queries with an attributed purchase; M27/M09 are queries with clicks; M04/M05/M06/M24/M15 are session counts. M15 is conditional chain evidence, not proof of click timing.
+- Weeks: compare against same-week peers under same rule; UTC, Monday, unknown retained but not counted as evidence. L1 weekly peer universe limited to the five selected categories in 085, hence may differ from snapshot peer set; L2/path have no weekly checks. A week is eligible only with d>=100 and defined reference. Check exact weekly-to-snapshot sums. Descriptive support requires at least two comparable weeks, strict majority below reference and at least 50% of snapshot denominator covered by comparable weeks. This is a predeclared heuristic, not a significance or independence test, and is conservative for sparse cohorts. Small groups 1–29 do not rank; 30–99 warning and also not ranked for this screen. Zero d gives NULL.
+- Shortlist fixed slots (max three): M25 by nonzero result size; M28 by L1 category, falling back to price bucket if no eligible supported L1; M06 by positive query-count segment. Choose best within each specified group among candidates with descriptive weekly support. No cross-KPI scoring, no forced candidates. This ordering is an engineering choice, not an empirical claim that one dimension matters more. Some screened candidates may not be shortlisted; overlapping candidates can describe the same requests/sessions. Compare with coverage diagnostics M18/M21/M22 from 083/085 and category membership coverage from 082 in report; do not infer missing measurement as low conversion. Alternative attribution/boundary sensitivity and causal validation not performed here. Stage 09 handles intervals, session clustering and multiplicity.
+
+## Outputs
+
+- `opportunity_snapshot.tsv`: one row per screened snapshot metric/model/segment type/status/key/stage; original components, population coverage, reference method/peer count, reference components (NULL for median), percentage reference, gap pp, opportunity count, within-group rank, comparable weekly counts/coverage/status and optional shortlist family. `stage=4` for M15 only. UTF-8 TAB, literal `\\N` null (one backslash in data). Scope snapshot, time basis as in 082–084.
+- `weekly_reference.tsv`: same metric/segment keys and week, exact components and contemporaneous reference; includes unknown periods. Not every snapshot segment has weekly data. `eligible_for_weekly_screen` is a boolean, not significance.
+- `shortlist.json`: up to three candidate records with components, references, coverage and limitations, used in local 08.7 report. A zero-length list is valid. Do not publish.
+- `source_metadata.tsv`, `manifest.json`: provenance, hashes, phase timing. No live DB fingerprint or revalidation of raw.
+
+## Verification
+
+Synthetic exact arithmetic, overlapping-vs-disjoint peers, reference exclusions, percent vs proportions, weekly selection, small/empty groups, negative partition guard, reverse-order canonical repeat, source-schema exercises using 083 and nine 084 fixtures with actual calendar generators. Production: input hashes anchored in 085, component/rate/status checks, partition reconciliation, independent reference/opportunity calculation using straightforward peer lists and exact median, weekly snapshot rollup, reverse-order repeat. Actual production not yet run. This independent control works on compact aggregates, not raw facts. All diagnostics printed as status only.
