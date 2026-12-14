@@ -1,0 +1,11 @@
+# 09.5 | Prospective experiment design (not run)
+
+From repository root, PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\run_statistics_095.py --approve-production
+```
+
+Without flag: synthetic tests only. Python 3.13 stdlib; no DB access or dependency install. Pin 094 `statistics_094_20261214T032546Z_aed8c5c1`, its 093 and 091b ancestors; verify manifest PASS, consumed output hashes, prior code/protocol and metadata anchors; do not re-read raw or heavy sensitivity streams. No change to historical KPI/protocol. Stable frozen snapshot only, not live DB fingerprint. Screen selected records in existing order (do not rerank or add candidates); full family kept by 093. All applicable strict model and boundary scenarios must be present; exact baseline and peer components reconcile, summary recomputed. Gate is a new conservative decision heuristic, not statistical preregistration or proof. If none pass, conditional example. No real values printed. Prospective user eligibility before treatment, sticky user assignment, independent binary 24h outcome, scenario-only baseline and power, guardrails, SRM, logging, ITT and stopping rules. See `reports/experiment_design.md` for safe details. No duration estimate. Power formula verified by independently inverting approximate two-tail normal power and checking a fixed artificial example; not exact binomial power, not power of joint launch gate.
+
+Output `data/metrics/statistics_095_<timestamp>_<suffix>/`: `experiment_design.json` (schema 1.0, `experiment_status=not_run`, source hashes, screening rows and reasons, design status `exploratory_candidate`/`conditional_example`, candidate or null, detailed prospective design, primary planning and 24 scenario rows), `experiment_design.local.md` (local readable rendering), `source_metadata.tsv`, `manifest.json` (hashes, profile). Do not share these files or manifests; safe report only. PASS means computational/design contract checks, not a completed experiment or evidence for treatment effect. Synthetic tests include power grid, inversion, invalid domains, all three candidate types, missing CI, warnings, negative sensitivity, missing scenario, empty selection and deterministic report. Production required locally.
