@@ -1,0 +1,842 @@
+{
+  "description": "Synthetic only; manually pinned window and tie cases.",
+  "stg_browsing": [
+    {
+      "id": "AW30_-1",
+      "session_id": "W30",
+      "event_epoch_ms": 1800999,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "X"
+    },
+    {
+      "id": "AW30_0",
+      "session_id": "W30",
+      "event_epoch_ms": 1801000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AW30_1",
+      "session_id": "W30",
+      "event_epoch_ms": 1801001,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AW60_-1",
+      "session_id": "W60",
+      "event_epoch_ms": 3600999,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "X"
+    },
+    {
+      "id": "AW60_0",
+      "session_id": "W60",
+      "event_epoch_ms": 3601000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AW60_1",
+      "session_id": "W60",
+      "event_epoch_ms": 3601001,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AE",
+      "session_id": "E",
+      "event_epoch_ms": 3000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AF",
+      "session_id": "F",
+      "event_epoch_ms": 3000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AR1",
+      "session_id": "R",
+      "event_epoch_ms": 1500,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "X"
+    },
+    {
+      "id": "AR2",
+      "session_id": "R",
+      "event_epoch_ms": 2500,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AU",
+      "session_id": "U",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AI",
+      "session_id": "I",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "AZ",
+      "session_id": "Z",
+      "event_epoch_ms": 0,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "X"
+    },
+    {
+      "id": "PZ",
+      "session_id": "Z",
+      "event_epoch_ms": 0,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "ACross",
+      "session_id": "CROSS",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    },
+    {
+      "id": "ABad",
+      "session_id": "BAD",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "bad-sku"
+    },
+    {
+      "id": "AT",
+      "session_id": "T",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "product_action_value": "purchase",
+      "product_sku": "X"
+    }
+  ],
+  "stg_search": [
+    {
+      "id": "QW30",
+      "session_id": "W30",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X",
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QW60",
+      "session_id": "W60",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X",
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QE",
+      "session_id": "E",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QL",
+      "session_id": "E",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QL2",
+      "session_id": "E",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QEqual",
+      "session_id": "E",
+      "event_epoch_ms": 3000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QF1",
+      "session_id": "F",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QF2",
+      "session_id": "F",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QF3",
+      "session_id": "F",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QR1",
+      "session_id": "R",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QR2",
+      "session_id": "R",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "Y"
+      ]
+    },
+    {
+      "id": "QR3",
+      "session_id": "R",
+      "event_epoch_ms": 2000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "missing",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": []
+    },
+    {
+      "id": "QU",
+      "session_id": "U",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "invalid",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": []
+    },
+    {
+      "id": "QInvalid",
+      "session_id": "I",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QZ",
+      "session_id": "Z",
+      "event_epoch_ms": -1,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QOther",
+      "session_id": "OTHER",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QBad",
+      "session_id": "BAD",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    },
+    {
+      "id": "QT",
+      "session_id": "T",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "X"
+      ],
+      "product_skus": [
+        "X"
+      ]
+    }
+  ],
+  "expected_winners": {
+    "last_touch": {
+      "AW30_-1": "QW30",
+      "AW30_0": "QW30",
+      "AW30_1": "QW30",
+      "AW60_-1": "QW60",
+      "AW60_0": "QW60",
+      "AW60_1": "QW60",
+      "AE": "ambiguous_query_tie",
+      "AF": "QF3",
+      "AR1": "QR1",
+      "AR2": "QR1",
+      "AU": null,
+      "AI": null,
+      "AZ": "QZ",
+      "PZ": "QZ",
+      "ACross": null,
+      "ABad": null,
+      "AT": null
+    },
+    "first_touch": {
+      "AW30_-1": "QW30",
+      "AW30_0": "QW30",
+      "AW30_1": "QW30",
+      "AW60_-1": "QW60",
+      "AW60_0": "QW60",
+      "AW60_1": "QW60",
+      "AE": "QE",
+      "AF": "ambiguous_query_tie",
+      "AR1": "QR1",
+      "AR2": "QR1",
+      "AU": null,
+      "AI": null,
+      "AZ": "QZ",
+      "PZ": "QZ",
+      "ACross": null,
+      "ABad": null,
+      "AT": null
+    },
+    "last_touch_30m": {
+      "AW30_-1": "QW30",
+      "AW30_0": "QW30",
+      "AW30_1": null,
+      "AW60_-1": null,
+      "AW60_0": null,
+      "AW60_1": null,
+      "AE": "ambiguous_query_tie",
+      "AF": "QF3",
+      "AR1": "QR1",
+      "AR2": "QR1",
+      "AU": null,
+      "AI": null,
+      "AZ": "QZ",
+      "PZ": "QZ",
+      "ACross": null,
+      "ABad": null,
+      "AT": null
+    },
+    "last_touch_60m": {
+      "AW30_-1": "QW30",
+      "AW30_0": "QW30",
+      "AW30_1": "QW30",
+      "AW60_-1": "QW60",
+      "AW60_0": "QW60",
+      "AW60_1": null,
+      "AE": "ambiguous_query_tie",
+      "AF": "QF3",
+      "AR1": "QR1",
+      "AR2": "QR1",
+      "AU": null,
+      "AI": null,
+      "AZ": "QZ",
+      "PZ": "QZ",
+      "ACross": null,
+      "ABad": null,
+      "AT": null
+    },
+    "relaxed_last_touch": {
+      "AW30_-1": "QW30",
+      "AW30_0": "QW30",
+      "AW30_1": "QW30",
+      "AW60_-1": "QW60",
+      "AW60_0": "QW60",
+      "AW60_1": "QW60",
+      "AE": "ambiguous_query_tie",
+      "AF": "QF3",
+      "AR1": "ambiguous_query_tie",
+      "AR2": "QR3",
+      "AU": "QU",
+      "AI": null,
+      "AZ": "QZ",
+      "PZ": "QZ",
+      "ACross": null,
+      "ABad": null,
+      "AT": null
+    }
+  },
+  "expected_counts": {
+    "last_touch": {
+      "AW30_-1": [
+        1,
+        1
+      ],
+      "AW30_0": [
+        1,
+        1
+      ],
+      "AW30_1": [
+        1,
+        1
+      ],
+      "AW60_-1": [
+        1,
+        1
+      ],
+      "AW60_0": [
+        1,
+        1
+      ],
+      "AW60_1": [
+        1,
+        1
+      ],
+      "AE": [
+        3,
+        2
+      ],
+      "AF": [
+        3,
+        1
+      ],
+      "AR1": [
+        1,
+        1
+      ],
+      "AR2": [
+        1,
+        1
+      ],
+      "AU": [
+        0,
+        0
+      ],
+      "AI": [
+        0,
+        0
+      ],
+      "AZ": [
+        1,
+        1
+      ],
+      "PZ": [
+        1,
+        1
+      ],
+      "ACross": [
+        0,
+        0
+      ],
+      "ABad": [
+        0,
+        0
+      ],
+      "AT": [
+        0,
+        0
+      ]
+    },
+    "first_touch": {
+      "AW30_-1": [
+        1,
+        1
+      ],
+      "AW30_0": [
+        1,
+        1
+      ],
+      "AW30_1": [
+        1,
+        1
+      ],
+      "AW60_-1": [
+        1,
+        1
+      ],
+      "AW60_0": [
+        1,
+        1
+      ],
+      "AW60_1": [
+        1,
+        1
+      ],
+      "AE": [
+        3,
+        1
+      ],
+      "AF": [
+        3,
+        2
+      ],
+      "AR1": [
+        1,
+        1
+      ],
+      "AR2": [
+        1,
+        1
+      ],
+      "AU": [
+        0,
+        0
+      ],
+      "AI": [
+        0,
+        0
+      ],
+      "AZ": [
+        1,
+        1
+      ],
+      "PZ": [
+        1,
+        1
+      ],
+      "ACross": [
+        0,
+        0
+      ],
+      "ABad": [
+        0,
+        0
+      ],
+      "AT": [
+        0,
+        0
+      ]
+    },
+    "last_touch_30m": {
+      "AW30_-1": [
+        1,
+        1
+      ],
+      "AW30_0": [
+        1,
+        1
+      ],
+      "AW30_1": [
+        0,
+        0
+      ],
+      "AW60_-1": [
+        0,
+        0
+      ],
+      "AW60_0": [
+        0,
+        0
+      ],
+      "AW60_1": [
+        0,
+        0
+      ],
+      "AE": [
+        3,
+        2
+      ],
+      "AF": [
+        3,
+        1
+      ],
+      "AR1": [
+        1,
+        1
+      ],
+      "AR2": [
+        1,
+        1
+      ],
+      "AU": [
+        0,
+        0
+      ],
+      "AI": [
+        0,
+        0
+      ],
+      "AZ": [
+        1,
+        1
+      ],
+      "PZ": [
+        1,
+        1
+      ],
+      "ACross": [
+        0,
+        0
+      ],
+      "ABad": [
+        0,
+        0
+      ],
+      "AT": [
+        0,
+        0
+      ]
+    },
+    "last_touch_60m": {
+      "AW30_-1": [
+        1,
+        1
+      ],
+      "AW30_0": [
+        1,
+        1
+      ],
+      "AW30_1": [
+        1,
+        1
+      ],
+      "AW60_-1": [
+        1,
+        1
+      ],
+      "AW60_0": [
+        1,
+        1
+      ],
+      "AW60_1": [
+        0,
+        0
+      ],
+      "AE": [
+        3,
+        2
+      ],
+      "AF": [
+        3,
+        1
+      ],
+      "AR1": [
+        1,
+        1
+      ],
+      "AR2": [
+        1,
+        1
+      ],
+      "AU": [
+        0,
+        0
+      ],
+      "AI": [
+        0,
+        0
+      ],
+      "AZ": [
+        1,
+        1
+      ],
+      "PZ": [
+        1,
+        1
+      ],
+      "ACross": [
+        0,
+        0
+      ],
+      "ABad": [
+        0,
+        0
+      ],
+      "AT": [
+        0,
+        0
+      ]
+    },
+    "relaxed_last_touch": {
+      "AW30_-1": [
+        1,
+        1
+      ],
+      "AW30_0": [
+        1,
+        1
+      ],
+      "AW30_1": [
+        1,
+        1
+      ],
+      "AW60_-1": [
+        1,
+        1
+      ],
+      "AW60_0": [
+        1,
+        1
+      ],
+      "AW60_1": [
+        1,
+        1
+      ],
+      "AE": [
+        3,
+        2
+      ],
+      "AF": [
+        3,
+        1
+      ],
+      "AR1": [
+        2,
+        2
+      ],
+      "AR2": [
+        3,
+        1
+      ],
+      "AU": [
+        1,
+        1
+      ],
+      "AI": [
+        0,
+        0
+      ],
+      "AZ": [
+        1,
+        1
+      ],
+      "PZ": [
+        1,
+        1
+      ],
+      "ACross": [
+        0,
+        0
+      ],
+      "ABad": [
+        0,
+        0
+      ],
+      "AT": [
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "description": "Synthetic M13/coverage cases only. Short IDs and valid SKU aliases are mapped to HEX64 by the runner. bad-id and bad-sku are deliberately invalid.",
+  "stg_browsing": [
+    {"id":"EB1","session_id":"E1","product_action_value":"add","product_sku":"bad-sku","event_epoch_ms":null,"timestamp_valid":0},
+    {"id":"EB2","session_id":"E1","product_action_value":"purchase","product_sku":null,"event_epoch_ms":1000,"timestamp_valid":1},
+    {"id":"EB3","session_id":"E1","product_action_value":"purchase","product_sku":null,"event_epoch_ms":1000,"timestamp_valid":1},
+    {"id":"EB4","session_id":"E2","product_action_value":"add","product_sku":"A","event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EB5","session_id":"E3","product_action_value":"purchase","product_sku":"A","event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EB6","session_id":"E4","product_action_value":null,"product_sku":null,"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EB7","session_id":"E5","product_action_value":"add","product_sku":"A","event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EB8","session_id":"E5","product_action_value":"purchase","product_sku":"B","event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EB9","session_id":"bad-id","product_action_value":"purchase","product_sku":"A","event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EB10","session_id":"E6","product_action_value":"purchase","product_sku":"A","event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EB11","session_id":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","product_action_value":"purchase","product_sku":"A","event_epoch_ms":3000,"timestamp_valid":1}
+  ],
+  "stg_search": [
+    {"id":"EQ1","session_id":"E1","clicked_skus_status":"present","product_skus_status":"present","clicked_skus":["A","A"],"product_skus":["A","A","B"],"event_epoch_ms":null,"timestamp_valid":0},
+    {"id":"EQ2","session_id":"E1","clicked_skus_status":"missing","product_skus_status":"present","clicked_skus":[],"product_skus":["A"],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ3","session_id":"E2","clicked_skus_status":"explicit_empty","product_skus_status":"present","clicked_skus":[],"product_skus":["A"],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ4","session_id":"E2","clicked_skus_status":"invalid","product_skus_status":"invalid","clicked_skus":[],"product_skus":[],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ5","session_id":"E3","clicked_skus_status":"explicit_empty","product_skus_status":"explicit_empty","clicked_skus":[],"product_skus":[],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ6","session_id":"E4","clicked_skus_status":"present","product_skus_status":"missing","clicked_skus":["A"],"product_skus":[],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ7","session_id":"E5","clicked_skus_status":"present","product_skus_status":"present","clicked_skus":["A"],"product_skus":["B"],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ8","session_id":"bad-id","clicked_skus_status":"present","product_skus_status":"present","clicked_skus":["A"],"product_skus":["A"],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ9","session_id":"E6","clicked_skus_status":"present","product_skus_status":"present","clicked_skus":["A"],"product_skus":["A"],"event_epoch_ms":3000,"timestamp_valid":1},
+    {"id":"EQ10","session_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","clicked_skus_status":"present","product_skus_status":"present","clicked_skus":["A"],"product_skus":["A"],"event_epoch_ms":3000,"timestamp_valid":1}
+  ],
+  "expected_m13":[6,4,2,2],"expected_h_known_empty":1,"expected_h_unknown":1,"expected_e":4,"expected_h_matched_click":2
+}

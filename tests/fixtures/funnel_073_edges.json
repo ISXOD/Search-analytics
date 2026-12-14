@@ -1,0 +1,879 @@
+{
+  "description": "Synthetic stage 07.3: expected_actions = [selected alias/status/null, candidate_count, extreme_tie_count, equal_time_query_count]",
+  "stg_browsing": [
+    {
+      "id": "a1",
+      "session_id": "s1",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 1
+    },
+    {
+      "id": "a2",
+      "session_id": "s1",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 2
+    },
+    {
+      "id": "a3",
+      "session_id": "s1",
+      "event_epoch_ms": 201,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 3
+    },
+    {
+      "id": "a4",
+      "session_id": "s1",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 4
+    },
+    {
+      "id": "a5",
+      "session_id": "s1",
+      "event_epoch_ms": 400,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 5
+    },
+    {
+      "id": "a6",
+      "session_id": "s1",
+      "event_epoch_ms": 401,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 6
+    },
+    {
+      "id": "a7",
+      "session_id": "s1",
+      "event_epoch_ms": 401,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 7
+    },
+    {
+      "id": "a8",
+      "session_id": "s1",
+      "event_epoch_ms": 401,
+      "timestamp_valid": 1,
+      "product_sku": "B",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 8
+    },
+    {
+      "id": "a9",
+      "session_id": "s1",
+      "event_epoch_ms": 401,
+      "timestamp_valid": 1,
+      "product_sku": "bad-sku",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 9
+    },
+    {
+      "id": "a10",
+      "session_id": "s1",
+      "event_epoch_ms": 401,
+      "timestamp_valid": 1,
+      "product_sku": null,
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 10
+    },
+    {
+      "id": "a11",
+      "session_id": "s1",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 11
+    },
+    {
+      "id": "a12",
+      "session_id": "s1",
+      "event_epoch_ms": 401,
+      "timestamp_valid": 0,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 12
+    },
+    {
+      "id": "outside2",
+      "session_id": "s2",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 13
+    },
+    {
+      "id": "outside3",
+      "session_id": "s3",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 14
+    },
+    {
+      "id": "outside4",
+      "session_id": "s4",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 15
+    },
+    {
+      "id": "outside5",
+      "session_id": "s5",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 16
+    },
+    {
+      "id": "outside6",
+      "session_id": "s6",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 17
+    },
+    {
+      "id": "negative",
+      "session_id": "s7",
+      "event_epoch_ms": 0,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 18
+    },
+    {
+      "id": "zero",
+      "session_id": "s7",
+      "event_epoch_ms": 1,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 19
+    },
+    {
+      "id": "no_q",
+      "session_id": "s8",
+      "event_epoch_ms": 500,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 20
+    },
+    {
+      "id": "bad_a",
+      "session_id": "bad-id",
+      "event_epoch_ms": 2,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 21
+    },
+    {
+      "id": "multia",
+      "session_id": "s9",
+      "event_epoch_ms": 250,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 22
+    },
+    {
+      "id": "multib",
+      "session_id": "s9",
+      "event_epoch_ms": 250,
+      "timestamp_valid": 1,
+      "product_sku": "B",
+      "product_action_value": "purchase",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 23
+    },
+    {
+      "id": "other_session",
+      "session_id": "s10",
+      "event_epoch_ms": 250,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 24
+    },
+    {
+      "id": "w30minus",
+      "session_id": "s12",
+      "event_epoch_ms": 1800999,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 25
+    },
+    {
+      "id": "w30exact",
+      "session_id": "s12",
+      "event_epoch_ms": 1801000,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 26
+    },
+    {
+      "id": "w30plus",
+      "session_id": "s12",
+      "event_epoch_ms": 1801001,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 27
+    },
+    {
+      "id": "w60minus",
+      "session_id": "s12",
+      "event_epoch_ms": 3600999,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 28
+    },
+    {
+      "id": "w60exact",
+      "session_id": "s12",
+      "event_epoch_ms": 3601000,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 29
+    },
+    {
+      "id": "w60plus",
+      "session_id": "s12",
+      "event_epoch_ms": 3601001,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 30
+    },
+    {
+      "id": "case_s",
+      "session_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "event_epoch_ms": 20,
+      "timestamp_valid": 1,
+      "product_sku": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 31
+    },
+    {
+      "id": "case_sku",
+      "session_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "event_epoch_ms": 20,
+      "timestamp_valid": 1,
+      "product_sku": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 32
+    },
+    {
+      "id": "case_ok",
+      "session_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "event_epoch_ms": 20,
+      "timestamp_valid": 1,
+      "product_sku": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 33
+    },
+    {
+      "id": "version_tie",
+      "session_id": "s13",
+      "event_epoch_ms": 101,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_row_number": 34
+    },
+    {
+      "id": "version_action",
+      "session_id": "s13",
+      "event_epoch_ms": 101,
+      "timestamp_valid": 1,
+      "product_sku": "A",
+      "product_action_value": "add",
+      "source_file_version": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "source_row_number": 34
+    }
+  ],
+  "stg_search": [
+    {
+      "id": "q1",
+      "session_id": "s1",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A",
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 1
+    },
+    {
+      "id": "q2",
+      "session_id": "s1",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 2
+    },
+    {
+      "id": "q3",
+      "session_id": "s1",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "source_row_number": 3
+    },
+    {
+      "id": "q4",
+      "session_id": "s1",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 4
+    },
+    {
+      "id": "q5",
+      "session_id": "s1",
+      "event_epoch_ms": 400,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 5
+    },
+    {
+      "id": "q6",
+      "session_id": "s2",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "B"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 6
+    },
+    {
+      "id": "q7",
+      "session_id": "s3",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [],
+      "clicked_skus_status": "present",
+      "product_skus_status": "missing",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 7
+    },
+    {
+      "id": "q8",
+      "session_id": "s4",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 8
+    },
+    {
+      "id": "q9",
+      "session_id": "s5",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [],
+      "product_skus": [],
+      "clicked_skus_status": "explicit_empty",
+      "product_skus_status": "explicit_empty",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 9
+    },
+    {
+      "id": "q10",
+      "session_id": "s6",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "invalid",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 10
+    },
+    {
+      "id": "q11",
+      "session_id": "s7",
+      "event_epoch_ms": -100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 11
+    },
+    {
+      "id": "q12",
+      "session_id": "s7",
+      "event_epoch_ms": 0,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 12
+    },
+    {
+      "id": "badq",
+      "session_id": "bad-id",
+      "event_epoch_ms": 1,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 13
+    },
+    {
+      "id": "q13",
+      "session_id": "s9",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A",
+        "B"
+      ],
+      "product_skus": [
+        "A",
+        "B"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 14
+    },
+    {
+      "id": "q14",
+      "session_id": "s9",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "B"
+      ],
+      "product_skus": [
+        "B"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 15
+    },
+    {
+      "id": "query_only",
+      "session_id": "s11",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 16
+    },
+    {
+      "id": "q15",
+      "session_id": "s12",
+      "event_epoch_ms": 1000,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 17
+    },
+    {
+      "id": "case_q",
+      "session_id": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "event_epoch_ms": 10,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      ],
+      "product_skus": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 18
+    },
+    {
+      "id": "verq1",
+      "session_id": "s13",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source_row_number": 19
+    },
+    {
+      "id": "verq2",
+      "session_id": "s13",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ],
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "source_file_version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "source_row_number": 19
+    }
+  ],
+  "expected_actions": {
+    "a1": [
+      null,
+      0,
+      0,
+      1
+    ],
+    "a2": [
+      "q1",
+      1,
+      1,
+      2
+    ],
+    "a3": [
+      "ambiguous_query_tie",
+      3,
+      2,
+      0
+    ],
+    "a4": [
+      "ambiguous_query_tie",
+      3,
+      2,
+      1
+    ],
+    "a5": [
+      "q4",
+      4,
+      1,
+      1
+    ],
+    "a6": [
+      "q5",
+      5,
+      1,
+      0
+    ],
+    "a7": [
+      "q5",
+      5,
+      1,
+      0
+    ],
+    "a8": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "a9": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "a10": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "a11": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "a12": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "outside2": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "outside3": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "outside4": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "outside5": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "outside6": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "negative": [
+      "q11",
+      1,
+      1,
+      1
+    ],
+    "zero": [
+      "q12",
+      2,
+      1,
+      0
+    ],
+    "no_q": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "multia": [
+      "q13",
+      1,
+      1,
+      0
+    ],
+    "multib": [
+      "q14",
+      2,
+      1,
+      0
+    ],
+    "other_session": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "w30minus": [
+      "q15",
+      1,
+      1,
+      0
+    ],
+    "w30exact": [
+      "q15",
+      1,
+      1,
+      0
+    ],
+    "w30plus": [
+      "q15",
+      1,
+      1,
+      0
+    ],
+    "w60minus": [
+      "q15",
+      1,
+      1,
+      0
+    ],
+    "w60exact": [
+      "q15",
+      1,
+      1,
+      0
+    ],
+    "w60plus": [
+      "q15",
+      1,
+      1,
+      0
+    ],
+    "case_s": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "case_sku": [
+      null,
+      0,
+      0,
+      0
+    ],
+    "case_ok": [
+      "case_q",
+      1,
+      1,
+      0
+    ],
+    "version_tie": [
+      "ambiguous_query_tie",
+      2,
+      2,
+      0
+    ],
+    "version_action": [
+      "ambiguous_query_tie",
+      2,
+      2,
+      0
+    ]
+  }
+}

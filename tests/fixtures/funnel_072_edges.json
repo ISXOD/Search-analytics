@@ -1,0 +1,875 @@
+{
+  "description": "Synthetic M14 cases; expected session flags N2,N3,N4,tie_n3_only,tie_n4_only.",
+  "stg_browsing": [
+    {
+      "id": "MB1",
+      "session_id": "strict_partial_invalid",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB2",
+      "session_id": "strict_partial_invalid",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB3",
+      "session_id": "strict_partial_invalid",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB4",
+      "session_id": "query_add_tie",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB5",
+      "session_id": "query_add_tie",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB6",
+      "session_id": "add_purchase_tie",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB7",
+      "session_id": "add_purchase_tie",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB8",
+      "session_id": "both_ties",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB9",
+      "session_id": "both_ties",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB10",
+      "session_id": "strict_beats_ties",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB11",
+      "session_id": "strict_beats_ties",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB12",
+      "session_id": "strict_beats_ties",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB13",
+      "session_id": "strict_beats_ties",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB14",
+      "session_id": "disconnected",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB15",
+      "session_id": "disconnected",
+      "event_epoch_ms": 150,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB16",
+      "session_id": "disconnected",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB17",
+      "session_id": "purchase_before_query",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB18",
+      "session_id": "purchase_before_query",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB19",
+      "session_id": "invalid_only_query",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB20",
+      "session_id": "invalid_only_query",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB21",
+      "session_id": "missing_sku_allowed",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": null
+    },
+    {
+      "id": "MB22",
+      "session_id": "missing_sku_allowed",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": null
+    },
+    {
+      "id": "MB23",
+      "session_id": "invalid_add",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB24",
+      "session_id": "invalid_add",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB25",
+      "session_id": "invalid_purchase",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB26",
+      "session_id": "invalid_purchase",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB27",
+      "session_id": "unknown_click",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB28",
+      "session_id": "unknown_click",
+      "event_epoch_ms": 400,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB29",
+      "session_id": "empty_click",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB30",
+      "session_id": "empty_click",
+      "event_epoch_ms": 400,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB31",
+      "session_id": "zero_negative_epoch",
+      "event_epoch_ms": 0,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB32",
+      "session_id": "zero_negative_epoch",
+      "event_epoch_ms": 1,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB33",
+      "session_id": "weak_only_purchase_with_strict_cart",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB34",
+      "session_id": "weak_only_purchase_with_strict_cart",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB35",
+      "session_id": "weak_only_purchase_with_strict_cart",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB36",
+      "session_id": "no_purchase",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB37",
+      "session_id": "no_add",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB38",
+      "session_id": "cross_week",
+      "event_epoch_ms": 1578268800000,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB39",
+      "session_id": "cross_week",
+      "event_epoch_ms": 1578268800001,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB40",
+      "session_id": "nonpositive_early_query",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB41",
+      "session_id": "nonpositive_early_query",
+      "event_epoch_ms": 400,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB42",
+      "session_id": "outside_result_click",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    },
+    {
+      "id": "MB43",
+      "session_id": "outside_result_click",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "product_action_value": "purchase",
+      "product_sku": "B"
+    },
+    {
+      "id": "MB44",
+      "session_id": "b_only",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "product_action_value": "add",
+      "product_sku": "A"
+    }
+  ],
+  "stg_search": [
+    {
+      "id": "MQ1",
+      "session_id": "strict_partial_invalid",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ2",
+      "session_id": "strict_partial_invalid",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ3",
+      "session_id": "query_add_tie",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ4",
+      "session_id": "add_purchase_tie",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ5",
+      "session_id": "both_ties",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ6",
+      "session_id": "strict_beats_ties",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ7",
+      "session_id": "strict_beats_ties",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ8",
+      "session_id": "disconnected",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ9",
+      "session_id": "purchase_before_query",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ10",
+      "session_id": "invalid_only_query",
+      "event_epoch_ms": null,
+      "timestamp_valid": 0,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ11",
+      "session_id": "invalid_only_query",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "missing",
+      "product_skus_status": "present",
+      "clicked_skus": [],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ12",
+      "session_id": "missing_sku_allowed",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ13",
+      "session_id": "invalid_add",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ14",
+      "session_id": "invalid_purchase",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ15",
+      "session_id": "unknown_click",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "missing",
+      "product_skus_status": "present",
+      "clicked_skus": [],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ16",
+      "session_id": "unknown_click",
+      "event_epoch_ms": 200,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "explicit_empty",
+      "product_skus_status": "present",
+      "clicked_skus": [],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ17",
+      "session_id": "empty_click",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "explicit_empty",
+      "product_skus_status": "present",
+      "clicked_skus": [],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ18",
+      "session_id": "zero_negative_epoch",
+      "event_epoch_ms": -1,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ19",
+      "session_id": "weak_only_purchase_with_strict_cart",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ20",
+      "session_id": "no_purchase",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ21",
+      "session_id": "no_add",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ22",
+      "session_id": "cross_week",
+      "event_epoch_ms": 1578268799999,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ23",
+      "session_id": "nonpositive_early_query",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "explicit_empty",
+      "product_skus_status": "present",
+      "clicked_skus": [],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ24",
+      "session_id": "nonpositive_early_query",
+      "event_epoch_ms": 300,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    },
+    {
+      "id": "MQ25",
+      "session_id": "outside_result_click",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A",
+        "A"
+      ],
+      "product_skus": [
+        "B"
+      ]
+    },
+    {
+      "id": "MQ26",
+      "session_id": "q_only",
+      "event_epoch_ms": 100,
+      "timestamp_valid": 1,
+      "clicked_skus_status": "present",
+      "product_skus_status": "present",
+      "clicked_skus": [
+        "A"
+      ],
+      "product_skus": [
+        "A"
+      ]
+    }
+  ],
+  "expected_h_flags": {
+    "strict_partial_invalid": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "query_add_tie": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "add_purchase_tie": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "both_ties": [
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    "strict_beats_ties": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "disconnected": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "purchase_before_query": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "invalid_only_query": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "missing_sku_allowed": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "invalid_add": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "invalid_purchase": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "unknown_click": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "empty_click": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "zero_negative_epoch": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "weak_only_purchase_with_strict_cart": [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    "no_purchase": [
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "no_add": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cross_week": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "nonpositive_early_query": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outside_result_click": [
+      1,
+      1,
+      1,
+      0,
+      0
+    ]
+  }
+}

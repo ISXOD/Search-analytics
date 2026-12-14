@@ -1,0 +1,20 @@
+# 07.7 | Boundary sensitivity (methodology 1.0)
+
+Primary Last-touch only; five scopes: baseline, exclude_1h, exclude_24h, exclude_log_1h, exclude_log_24h. All comparisons use fixed full-snapshot global/per-log valid-event extrema (valid session IDs). Exclusion is inclusive and whole-session. Sessions without any valid time are kept; partially invalid sessions can be excluded by any valid event. The 07.6 session endpoints include non-action browsing. No date/cohort filter and no redefinition of E. Excluding one session cannot change links in another: all candidate rules are session-local and fixed. Thus retained links, including inclusive diagnostic links, are exactly the links of a recalculation on retained complete sessions. A synthetic row-level exclusion/re-attribution oracle checks that equivalence. Alternative models are not crossed with boundary scenarios.
+
+## Run
+
+`python scripts/run_funnel_077.py --reference-only` tests local synthetic fixtures. For production supply `--base-final`, `--m13-run`, `--m14-run`, `--attribution-run`, `--m15-run`, `--models-run`, `--dynamics-run` and `--approve-production`. Synthetic tests run automatically before any production access. All actual results remain in ignored `data/metrics/funnel_077_*`; never publish real data or aggregates. No new persistent DB objects. Only live environment and source-version metadata queries; no new key scans of facts. Reuse 07.6's confirmed key checks and verified immutable input files, not a fresh validation of current raw contents. Source-version metadata is not a full database fingerprint. If raw may have changed without a new source version, stop and rerun DQ and upstream stages. Input and code digests checked before/after; 07.6 manifest anchors the consumed upstream artifacts. No resource limits increased.
+
+## Algorithm
+
+First pass over the compact session time file obtains fixed endpoints. Second pass merges sorted session aggregates/time endpoints, action/query control stream, strict links and inclusive diagnostic links. A bitmask encodes excluded scopes. Each session contributes once to a mask bucket; reduce buckets to five scenario totals. Independent interval-membership control plus baseline-minus-excluded aggregation checks all components. Compare all 10 population components against 06 `boundary.tsv`, baseline funnels/KPIs and ties against 07.1/07.2/07.4. Re-run compact reducer in reverse bucket order for deterministic output; this is NOT a second full input traversal or a repeated SQL extraction. Upstream full calculations were already repeated. No input truncation. Python single process with bounded per-session memory. No full-size duplicate outputs. Profile phase wall time and Python CPU time (not database CPU, peak RSS or ClickHouse query-log statistics).
+
+## Outputs
+
+- `funnel_boundary.tsv`: 5 scopes x 3 funnels x 4 stages, N1..N4, cumulative and step denominators/rates, loss components, known-empty/unknown, tie diagnostics. N1 loss fields NULL. Tie diagnostics N3/N4 are for sessions lacking a corresponding strict chain. M15 inclusive/fixed diagnostics have the same limits as 07.4; they are not actual conversions.
+- `attribution_boundary.tsv`: 5 scopes x M23–M26. `attribution_coverage_boundary.tsv`: statuses by action type for each scenario.
+- `boundary_populations.tsv`: exact stage-06 reconciliation components, E and excluded session/query components. `boundary_comparison.tsv`: baseline and scenario numerators/denominators and deltas in percentage points; NULL where undefined. Repeated counts across metrics/scopes must not be summed.
+- `boundary_components.json`, `boundary_metadata.json`, `performance.tsv`, `source_metadata.tsv`, `manifest.json`: local only. Boundary outputs use `full_snapshot_boundary_sensitivity`, no period dates. All ratios use exact integer components and NULL for zero denominator; no small-n filtering. `manifest.json` is written only on successful validation. Partial outputs after failure are not approved.
+
+No click-time sequence or causal effect is established. Exclusion sensitivity is not evidence of censoring. No real numbers in Git or chat.
